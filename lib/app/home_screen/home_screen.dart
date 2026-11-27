@@ -733,7 +733,11 @@ class HomeScreen extends StatelessWidget {
                           ),
                           InkWell(
                             onTap: () {
-                              Constant.makePhoneCall(controller.currentOrder.value.vendor!.phonenumber.toString());
+                              Constant.makePhoneCall(
+                                Constant.restaurantCallPhone(
+                                  vendorPhone: controller.currentOrder.value.vendor?.phonenumber,
+                                ),
+                              );
                             },
                             child: Container(
                               width: 38,
@@ -835,7 +839,11 @@ class HomeScreen extends StatelessWidget {
                                         SizedBox(width: 5),
                                         InkWell(
                                           onTap: () {
-                                            Constant.makePhoneCall(controller.currentOrder.value.vendor!.phonenumber.toString());
+                                            Constant.makePhoneCall(
+                                              Constant.restaurantCallPhone(
+                                                vendorPhone: controller.currentOrder.value.vendor?.phonenumber,
+                                              ),
+                                            );
                                           },
                                           child: Container(
                                             width: 40,
@@ -930,7 +938,12 @@ class HomeScreen extends StatelessWidget {
                                             SizedBox(height: 5),
                                             InkWell(
                                               onTap: () {
-                                                Constant.makePhoneCall("${controller.currentOrder.value.author!.countryCode}${controller.currentOrder.value.author!.phoneNumber}");
+                                                Constant.makePhoneCall(
+                                                  Constant.customerCallPhone(
+                                                    countryCode: controller.currentOrder.value.author?.countryCode,
+                                                    phoneNumber: controller.currentOrder.value.author?.phoneNumber,
+                                                  ),
+                                                );
                                               },
                                               child: Container(
                                                 width: 40,

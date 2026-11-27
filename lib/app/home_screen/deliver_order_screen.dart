@@ -56,6 +56,76 @@ class DeliverOrderScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
+                          if ((controller.orderModel.value.vendor?.phonenumber ?? '').trim().isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: Container(
+                                decoration: ShapeDecoration(
+                                  color: themeChange.getThem() ? AppThemeData.grey900 : AppThemeData.grey50,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            TranslatedText(
+                                              controller.orderModel.value.vendor?.title ?? 'Restaurant',
+                                              textAlign: TextAlign.start,
+                                              style: TextStyle(
+                                                fontFamily: AppThemeData.semiBold,
+                                                fontSize: 16,
+                                                color: themeChange.getThem() ? AppThemeData.grey50 : AppThemeData.grey900,
+                                              ),
+                                            ),
+                                            TranslatedText(
+                                              "Call restaurant",
+                                              textAlign: TextAlign.start,
+                                              style: TextStyle(
+                                                fontFamily: AppThemeData.medium,
+                                                fontSize: 14,
+                                                color: themeChange.getThem() ? AppThemeData.grey300 : AppThemeData.grey600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          Constant.makePhoneCall(
+                                            Constant.restaurantCallPhone(
+                                              vendorPhone: controller.orderModel.value.vendor?.phonenumber,
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          width: 40,
+                                          height: 40,
+                                          decoration: ShapeDecoration(
+                                            shape: RoundedRectangleBorder(
+                                              side: BorderSide(width: 1, color: themeChange.getThem() ? AppThemeData.grey700 : AppThemeData.grey200),
+                                              borderRadius: BorderRadius.circular(120),
+                                            ),
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: SvgPicture.asset(
+                                              "assets/icons/ic_phone_call.svg",
+                                              color: AppThemeData.driverApp200,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                           Container(
                             decoration: ShapeDecoration(
                               color: themeChange.getThem() ? AppThemeData.grey900 : AppThemeData.grey50,
@@ -138,7 +208,12 @@ class DeliverOrderScreen extends StatelessWidget {
                                       SizedBox(height: 5),
                                       InkWell(
                                         onTap: () {
-                                          Constant.makePhoneCall("${controller.orderModel.value.author!.countryCode}${controller.orderModel.value.author!.phoneNumber}");
+                                          Constant.makePhoneCall(
+                                            Constant.customerCallPhone(
+                                              countryCode: controller.orderModel.value.author?.countryCode,
+                                              phoneNumber: controller.orderModel.value.author?.phoneNumber,
+                                            ),
+                                          );
                                         },
                                         child: Container(
                                           width: 40,

@@ -283,11 +283,33 @@ class Constant {
   }
 
   static Future<void> makePhoneCall(String phoneNumber) async {
+    final cleaned = phoneNumber.replaceAll(RegExp(r'[^\d+]'), '').trim();
+    if (cleaned.isEmpty) {
+      ShowToastDialog.showToast("Phone number not available");
+      return;
+    }
     final Uri launchUri = Uri(
       scheme: 'tel',
-      path: phoneNumber,
+      path: cleaned,
     );
     await launchUrl(launchUri);
+  }
+
+  /// Restaurant / vendor dial number from order.
+  static String restaurantCallPhone({String? vendorPhone, String? fallbackPhone}) {
+    final primary = (vendorPhone ?? '').trim();
+    if (primary.isNotEmpty) return primary;
+    return (fallbackPhone ?? '').trim();
+  }
+
+  /// Customer dial number from order author.
+  static String customerCallPhone({String? countryCode, String? phoneNumber}) {
+    final phone = (phoneNumber ?? '').trim();
+    if (phone.isEmpty) return '';
+    if (phone.startsWith('+')) return phone;
+    final cc = (countryCode ?? '').trim();
+    if (cc.isEmpty) return phone;
+    return '$cc$phone';
   }
 
   Future<void> launchURL(Uri url) async {
